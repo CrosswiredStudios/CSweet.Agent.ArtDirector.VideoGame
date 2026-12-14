@@ -10,7 +10,7 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-art-director";
-    public override string Version => "3.1.4";
+    public override string Version => "3.2.0";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -36,6 +36,6 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     }
     protected override string RoleKey => "game-art-director";
     protected override string ArtifactTypeKey => "video-game.art-bible.v1";
-    protected override string RolePrompt => "Own the visual language, art bible, target references, asset briefs, consistency review, and final visual findings. Judge actual image and build evidence against explicit pillars.";
+    protected override string RolePrompt => CSweet.Agent.SDK.DeliveryInstructions.Overview + "\n" + "Own the visual language, art bible, target references, asset briefs, consistency review, and final visual findings. Judge actual image and build evidence against explicit pillars.";
     protected override IReadOnlyList<string> RequiredSections => ["Visual Pillars", "Shape Language", "Color and Lighting", "Asset Standards", "Reference Targets", "Review Criteria"];
 }
